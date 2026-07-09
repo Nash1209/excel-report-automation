@@ -1,0 +1,49 @@
+paths:
+  input_dir: input
+  output_dir: output
+  logs_dir: logs
+  output_file: output/backoffice_report.xlsx
+
+input:
+  csv_encodings:
+    - utf-8-sig
+    - utf-8
+    - cp932
+  excel_sheet_name: null
+
+validation:
+  required_columns:
+    - 日付
+    - 物件名
+    - 顧客名
+    - 区分
+    - 売上金額
+    - 入金金額
+    - 経費
+    - 担当者
+    - ステータス
+  date_column: 日付
+  amount_columns:
+    - 売上金額
+    - 入金金額
+    - 経費
+  valid_categories:
+    - 賃料
+    - 管理手数料
+    - 更新料
+    - 原状回復
+    - 修繕費
+    - 広告費
+    - その他
+  valid_statuses:
+    - 請求済
+    - 入金済
+    - 一部入金
+    - 未請求
+    - 確認中
+
+report:
+  fail_on_validation_errors: false
+
+logging:
+  level: INFO
